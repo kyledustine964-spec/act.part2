@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+</head>
+
+<body>
+
+    <p>Enter numbers separated by commas:</p>
+
+    <input type="text" id="ai">
+
+    <br><br>
+
+    <button onclick="searchValue()">Search Value</button>
+    <button onclick="bubbleSort()">Sort Array</button>
+
+    <h2>Result</h2>
+
+    <p id="output"></p>
+
+
+    <script>
+
+        function searchValue() {
+
+            let input = document.getElementById("ai").value;
+
+            if (input == "") {
+                document.getElementById("output").innerHTML =
+                    "Please enter numbers.";
+                return;
+            }
+
+            let numbers = input.split(",");
+
+            let search = prompt("Enter the value to search:");
+
+            if (search == null) {
+                return;
+            }
+
+            search = search.trim();
+
+            let found = false;
+            let result = "";
+
+            for (let i = 0; i < numbers.length; i++) {
+
+                let value = numbers[i].trim();
+
+                if (value == search) {
+
+                    result = result +
+                        "Value: " + value +
+                        " | Index: " + i + "<br>";
+
+                    found = true;
+                }
+            }
+
+            if (found == false) {
+
+                result = "Value " + search +
+                    " does not exist in the array.";
+            }
+
+            document.getElementById("output").innerHTML = result;
+        }
+
+
+        function bubbleSort() {
+
+            let input = document.getElementById("ai").value;
+
+            if (input == "") {
+                document.getElementById("output").innerHTML =
+                    "Please enter numbers.";
+                return;
+            }
+
+            let numbers = input.split(",");
+            for (let i = 0; i < numbers.length; i++) {
+                numbers[i] = Number(numbers[i]);
+            }
+
+            let result = "";
+
+            result = result + "<b>Original Array:</b><br>";
+
+            for (let i = 0; i < numbers.length; i++) {
+
+                result = result +
+                    "Index " + i +
+                    " = " + numbers[i] + "<br>";
+            }
+
+            result = result + "<br>";
+
+            for (let i = 0; i < numbers.length; i++) {
+
+                for (let j = 0; j < numbers.length - 1; j++) {
+
+                    if (numbers[j] > numbers[j + 1]) {
+
+                        let temp = numbers[j];
+
+                        numbers[j] = numbers[j + 1];
+
+                        numbers[j + 1] = temp;
+                    }
+                }
+            }
+
+
+            result = result + "<b>Sorted Array:</b><br>";
+
+            for (let i = 0; i < numbers.length; i++) {
+
+                result = result +
+                    "Index " + i +
+                    " = " + numbers[i] + "<br>";
+            }
+
+            document.getElementById("output").innerHTML = result;
+        }
+
+    </script>
+
+</body>
+</html>
